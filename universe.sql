@@ -292,6 +292,26 @@ INSERT INTO public.galaxy VALUES (6, 'Black Eye', 7500, 'Prominent dust lane', f
 -- Data for Name: moon; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
+INSERT INTO public.moon VALUES (1, 'Moon', 3, 3474, true, 'Earth''s natural satellite');
+INSERT INTO public.moon VALUES (2, 'Phobos', 4, 22, false, 'One of Mars'' moons');
+INSERT INTO public.moon VALUES (3, 'Deimos', 4, 12, false, 'Small outer moon of Mars');
+INSERT INTO public.moon VALUES (4, 'Io', 5, 3643, true, 'Jupiter moon with volcanic activity');
+INSERT INTO public.moon VALUES (5, 'Europa', 5, 3122, true, 'Icy moon of Jupiter');
+INSERT INTO public.moon VALUES (6, 'Ganymede', 5, 5268, true, 'Largest moon in the Solar System');
+INSERT INTO public.moon VALUES (7, 'Callisto', 5, 4820, true, 'Jupiter moon with many craters');
+INSERT INTO public.moon VALUES (8, 'Amalthea', 5, 167, false, 'Small irregular Jupiter moon');
+INSERT INTO public.moon VALUES (9, 'Titan', 6, 5150, true, 'Saturn''s largest moon');
+INSERT INTO public.moon VALUES (10, 'Rhea', 6, 1527, true, 'Second-largest Saturn moon');
+INSERT INTO public.moon VALUES (11, 'Iapetus', 6, 1469, true, 'Two-tone Saturn moon');
+INSERT INTO public.moon VALUES (12, 'Dione', 6, 1123, true, 'Icy Saturn moon');
+INSERT INTO public.moon VALUES (13, 'Enceladus', 6, 504, true, 'Saturn moon with geysers');
+INSERT INTO public.moon VALUES (14, 'Mimas', 6, 396, true, 'Saturn moon with crater Herschel');
+INSERT INTO public.moon VALUES (15, 'Tethys', 6, 1062, true, 'Saturn moon with Ithaca Chasma');
+INSERT INTO public.moon VALUES (16, 'Triton', 8, 2706, true, 'Largest moon of Neptune, retrograde orbit');
+INSERT INTO public.moon VALUES (17, 'Nereid', 8, 340, false, 'Neptune moon with eccentric orbit');
+INSERT INTO public.moon VALUES (18, 'Oberon', 7, 1522, true, 'Second-largest Uranus moon');
+INSERT INTO public.moon VALUES (19, 'Titania', 7, 1578, true, 'Largest Uranus moon');
+INSERT INTO public.moon VALUES (20, 'Ariel', 7, 1158, true, 'Uranus moon with valleys and ridges');
 
 
 --
@@ -342,7 +362,7 @@ SELECT pg_catalog.setval('public.galaxy_galaxy_id_seq', 6, true);
 -- Name: moon_moon_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.moon_moon_id_seq', 1, false);
+SELECT pg_catalog.setval('public.moon_moon_id_seq', 20, true);
 
 
 --
@@ -429,6 +449,46 @@ ALTER TABLE ONLY public.star
 
 ALTER TABLE ONLY public.star
     ADD CONSTRAINT star_pkey PRIMARY KEY (star_id);
+
+
+--
+-- Name: comet unique_comet_name; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.comet
+    ADD CONSTRAINT unique_comet_name UNIQUE (name);
+
+
+--
+-- Name: galaxy unique_galaxy_name; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.galaxy
+    ADD CONSTRAINT unique_galaxy_name UNIQUE (name);
+
+
+--
+-- Name: moon unique_moon_name; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.moon
+    ADD CONSTRAINT unique_moon_name UNIQUE (name);
+
+
+--
+-- Name: planet unique_planet_name; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.planet
+    ADD CONSTRAINT unique_planet_name UNIQUE (name);
+
+
+--
+-- Name: star unique_star_name; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.star
+    ADD CONSTRAINT unique_star_name UNIQUE (name);
 
 
 --
